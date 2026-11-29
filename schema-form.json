@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schema-form.json",
+  "title": "Customer Onboarding Form",
+  "description": "FAKE TEST DATA - sample form schema for sandbox testing only.",
+  "type": "object",
+  "required": ["customerName", "contactEmail"],
+  "properties": {
+    "customerName": {
+      "type": "string",
+      "title": "Customer Name",
+      "default": "Globex Widgets Ltd"
+    },
+    "contactEmail": {
+      "type": "string",
+      "format": "email",
+      "title": "Contact Email",
+      "default": "jane.doe@globex-widgets.example"
+    },
+    "accountTier": {
+      "type": "string",
+      "title": "Account Tier",
+      "enum": ["free", "pro", "enterprise"],
+      "default": "enterprise"
+    },
+    "callbackUrl": {
+      "type": "string",
+      "format": "uri",
+      "title": "Internal Callback URL",
+      "default": "https://onboarding.internal.corp.example/api/v1/customers/callback"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes",
+      "maxLength": 500
+    }
+  }
+}
